@@ -30,6 +30,8 @@ Locking uploads is an important mechanism to prevent data corruption and tus is 
 
 However, implementing a proper locking mechanism is difficult and gets even more complicated if you are working in an environment with multiple distributed servers. In this case, a  service should be used which manages distributed locks while guaranteeing consistency. For example, proven technologies include [ZooKeeper]() or [Consul]() but not AWS S3 since is does not offer absolute consistency. Since they do promise "read-after-write consistency for PUTS of new objects in your S3 bucket [but only] eventual consistency for overwrite PUTS and DELETES", this cannot be used to build a distributed lock upon. Therefore, you are recommended to use a third-party system for doing so.
 
+Another option for preventing concurrent uploading is to put the responsibility on the client's side by saying its their task to prevent multiple accesses to the same upload resource. While this may work, this approach is not able to guarantee corruption-free uploads since a client still may send two or even more requests at the same time by accident and the server does not prevent it.
+
 ## Finishing thoughts
 
 With S3 engineers have an incredible useful tool for storing data with high availability and scalability. However, it does not present the perfect storage backend for the tus protocol and requires some workarounds. In the future, we will have a look at other storage system including other cloud providers.
