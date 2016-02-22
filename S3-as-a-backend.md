@@ -22,7 +22,7 @@ If this workaround is not acceptable for your application because you do not wan
 
 ## S3's eventual consistency model
 
-Amazon's engineers probably have good reason why the do not offer guaranteed consistency for every operation but they do not hide this important property of S3, instead it is described extensively in their [documentation](). The most interesting sentence for us, the implementors of tus servers is following:
+Amazon's engineers wanted to provide a highly available service and were therefore unable to offer guaranteed consistency for every operation. However, they do not hide this important property of S3, and instead describe it extensively in their [documentation](http://docs.aws.amazon.com/AmazonS3/latest/dev/Introduction.html#ConsistencyModel). The most interesting sentence for us, the implementors of tus servers is following:
 
 > Amazon S3 does not currently support object locking. If two PUT requests are simultaneously made to the same key, the request with the latest time stamp wins. If this is an issue, you will need to build an object-locking mechanism into your application.
 
